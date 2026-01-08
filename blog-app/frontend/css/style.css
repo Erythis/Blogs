@@ -1,0 +1,196 @@
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+:root{
+ --main:#9b6fa6;
+ --bg:rgba(244,241,247,.85);
+ --card:rgba(255,255,255,.9);
+ --text:#2b2b2b;
+ --font:'Segoe UI',sans-serif;
+}
+
+/* =========================
+   RESET BÁSICO
+========================= */
+*{
+ box-sizing:border-box;
+}
+
+body{
+ margin:0;
+ height:100vh;
+ display:flex;
+ font-family:var(--font);
+ background:var(--bg);
+ color:var(--text);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+#sidebar{
+ width:260px;
+ padding:20px;
+ background:linear-gradient(180deg,#9b6fa6,#bfa2d9);
+ color:#fff;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+#sidebar h2{
+ margin:0 0 10px;
+ font-size:22px;
+}
+
+#sidebar input{
+ border:none;
+ border-radius:18px;
+ padding:8px 12px;
+ outline:none;
+}
+
+/* =========================
+   BOTONES
+========================= */
+.btn{
+ border:none;
+ border-radius:18px;
+ padding:10px 16px;
+ font-size:14px;
+ cursor:pointer;
+ background:#fff;
+ color:#333;
+ transition:transform .1s, box-shadow .1s;
+}
+
+.btn:hover{
+ transform:translateY(-1px);
+ box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+.btn:active{
+ transform:none;
+ box-shadow:none;
+}
+
+/* =========================
+   CONTENIDO PRINCIPAL
+========================= */
+#content{
+ flex:1;
+ padding:20px;
+ display:grid;
+ grid-template-columns:260px 1fr;
+ gap:20px;
+}
+
+/* =========================
+   LISTA DE POSTS
+========================= */
+#list{
+ background:var(--card);
+ border-radius:16px;
+ padding:16px;
+ overflow:auto;
+}
+
+.post{
+ padding:10px 8px;
+ border-bottom:1px dashed #ccc;
+ cursor:pointer;
+ transition:background .15s;
+}
+
+.post:hover{
+ background:rgba(0,0,0,.04);
+}
+
+.post:last-child{
+ border-bottom:none;
+}
+
+/* =========================
+   EDITOR / VISOR
+========================= */
+#editor{
+ background:var(--card);
+ border-radius:16px;
+ padding:20px;
+ overflow:auto;
+}
+
+/* =========================
+   VISUALIZACIÓN POST
+========================= */
+#editor h1{
+ margin-top:0;
+ font-size:26px;
+}
+
+#editor img{
+ max-width:100%;
+ display:block;
+ margin:16px auto;
+ border-radius:10px;
+}
+
+/* =========================
+   EDITOR DE TEXTO
+========================= */
+.editor-box{
+ background:#faf7fc;
+ border-radius:14px;
+ padding:16px;
+ min-height:300px;
+ line-height:1.6;
+ outline:none;
+ overflow-wrap:anywhere;
+ word-break:break-word;
+}
+
+/* =========================
+   INPUTS Y SELECTS
+========================= */
+input, select{
+ font-family:var(--font);
+ border-radius:14px;
+ border:1px solid #d6c9e6;
+ padding:8px 12px;
+ outline:none;
+}
+
+input:focus, select:focus{
+ border-color:var(--main);
+}
+
+/* =========================
+   SCROLLBARS (opcional)
+========================= */
+::-webkit-scrollbar{
+ width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+ background:rgba(0,0,0,.2);
+ border-radius:4px;
+}
+
+/* =========================
+   RESPONSIVE BÁSICO
+========================= */
+@media (max-width:900px){
+ body{
+  flex-direction:column;
+ }
+
+ #sidebar{
+  width:100%;
+  flex-direction:row;
+  overflow-x:auto;
+ }
+
+ #content{
+  grid-template-columns:1fr;
+ }
+}
